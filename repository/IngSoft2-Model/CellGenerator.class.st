@@ -2,7 +2,6 @@ Class {
 	#name : 'CellGenerator',
 	#superclass : 'Object',
 	#instVars : [
-		'distribution',
 		'numberOfCells',
 		'cellProbabilities'
 	],

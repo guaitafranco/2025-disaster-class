@@ -106,24 +106,6 @@ Board >> initializeWith: someShips lengthInParsecs: aLengthInParsecs laps: aLapC
 	self placeAllShipsAtStart: ships
 ]
 
-{ #category : 'initialization' }
-Board >> initializeWith: someShips lengthInParsecs: aLengthInParsecs laps: aLapCount wormholeStart: aWormholeStartLocation wormholeEnd: aWormholeEndLocation andCellGenerator: aCellGenerator [
-
-	ships := someShips.
-	lastCellLanded := RegularCell initialize.
-	lapsToWin := aLapCount.
-	lengthInParsecs := aLengthInParsecs.
-	lapsPerShip := Dictionary
-		               newFromKeys: ships
-		               andValues: (someShips collect: [ :_ | 0 ]).
-	map := aCellGenerator generate.
-	WormholeCell
-		newPairIn: map
-		at: aWormholeStartLocation
-		and: aWormholeEndLocation.
-	self placeAllShipsAtStart: ships
-]
-
 { #category : 'removing' }
 Board >> insertShip: aShip at: newIndex [
 
@@ -136,12 +118,6 @@ Board >> insertShip: aShip at: newIndex [
 Board >> lapsCompletedOf: aShip [
 
 	^ lapsPerShip at: aShip ifAbsent: [ 0 ]
-]
-
-{ #category : 'initialization' }
-Board >> mapSize [
-
-	^ map size
 ]
 
 { #category : 'as yet unclassified' }

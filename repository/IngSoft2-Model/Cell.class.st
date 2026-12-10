@@ -38,13 +38,6 @@ Cell >> includes: aShip [
 	^ shipContainer includes: aShip
 ]
 
-{ #category : 'testing' }
-Cell >> includesAll: aCollectionOfShips [
-
-	^ aCollectionOfShips allSatisfy: [ :ship |
-		  shipContainer includes: ship ]
-]
-
 { #category : 'initialization' }
 Cell >> initialize [
 

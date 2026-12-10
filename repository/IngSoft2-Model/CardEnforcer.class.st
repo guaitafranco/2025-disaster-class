@@ -7,8 +7,7 @@ Class {
 		'activeCards',
 		'turnManager',
 		'nextShip',
-		'lastCard',
-		'lastUsedCardTarget'
+		'lastCard'
 	],
 	#category : 'IngSoft2-Model',
 	#package : 'IngSoft2-Model'
@@ -44,12 +43,6 @@ CardEnforcer >> applyLastCardEffectTo: aShip [
 CardEnforcer >> applyOverloadEffectTo: affectedSpaceship [
 
 	affectedSpaceship changeDiceAdjustmentBy: -2
-]
-
-{ #category : 'initialization' }
-CardEnforcer >> board [
-	^board
-
 ]
 
 { #category : 'as yet unclassified' }
@@ -110,10 +103,4 @@ CardEnforcer >> redoLastCardFrom: aSpaceship target: aTarget [
 CardEnforcer >> removeAccelerationEffect [
 
 	ships do: [ :ship | ship changeDiceAdjustmentBy: -1 ]
-]
-
-{ #category : 'initialization' }
-CardEnforcer >> turnManager [ 
-	^turnManager 
-
 ]
