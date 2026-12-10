@@ -54,3 +54,52 @@ DeckTest >> test003ErrorWhenDrawingAndThereAreNoCardsLeft [
 		raise: Error
 		withMessageText: 'There are no cards left in the deck'
 ]
+
+{ #category : 'tests' }
+DeckTest >> test004DiscardedCardsGoToTheDiscardPile [
+
+	| aDeck aCard |
+	aDeck := Deck withCards: {
+			         Cancellation new.
+			         Repeat new }.
+
+	aCard := aDeck drawCard.
+	aDeck discard: aCard.
+
+	self assert: aDeck numberOfCards equals: 1.
+	self assert: aDeck numberOfDiscardedCards equals: 1
+]
+
+{ #category : 'tests' }
+DeckTest >> test005WhenTheDeckRunsOutTheDiscardPileIsShuffledIntoTheDeck [
+
+	| aDeck aFirstCard aSecondCard aCard |
+	aDeck := Deck withCards: {
+			         Cancellation new.
+			         Repeat new }.
+	aFirstCard := aDeck drawCard.
+	aSecondCard := aDeck drawCard.
+	aDeck discard: aFirstCard.
+	aDeck discard: aSecondCard.
+
+	aCard := aDeck drawCard.
+
+	self assert: ({ aFirstCard. aSecondCard } includes: aCard).
+	self assert: aDeck numberOfCards equals: 1.
+	self assert: aDeck numberOfDiscardedCards equals: 0
+]
+
+{ #category : 'tests' }
+DeckTest >> test006WhenThereAreNoCardsLeftItHasToWaitUntilACardIsDiscarded [
+
+	| aDeck aCard |
+	aDeck := Deck withCards: { Cancellation new }.
+	aCard := aDeck drawCard.
+
+	self deny: aDeck hasCards.
+
+	aDeck discard: aCard.
+
+	self assert: aDeck hasCards.
+	self assert: aDeck drawCard equals: aCard
+]
