@@ -103,3 +103,64 @@ DeckTest >> test006WhenThereAreNoCardsLeftItHasToWaitUntilACardIsDiscarded [
 	self assert: aDeck hasCards.
 	self assert: aDeck drawCard equals: aCard
 ]
+
+{ #category : 'tests' }
+DeckTest >> test007DeckIsCreatedWithAFixedAmountOfCards [
+
+	| aDeck |
+	aDeck := Deck
+		         withCardCount: 30
+		         andDistribution: {
+				         { 0.5. [ Cancellation new ] }.
+				         { 0.5. [ Repeat new ] } }.
+
+	self assert: aDeck numberOfCards equals: 30
+]
+
+{ #category : 'tests' }
+DeckTest >> test008WhenACardHasProbabilityOneAllTheCardsAreOfThatKind [
+
+	| aDeck |
+	aDeck := Deck
+		         withCardCount: 10
+		         andDistribution: { { 1. [ Overload new ] } }.
+
+	10 timesRepeat: [ self assert: (aDeck drawCard isKindOf: Overload) ]
+]
+
+{ #category : 'tests' }
+DeckTest >> test009ErrorWhenProbabilitiesDoNotSumOne [
+
+	self
+		should: [
+			Deck
+				withCardCount: 10
+				andDistribution: {
+						{ 0.5. [ Cancellation new ] }.
+						{ 0.3. [ Repeat new ] } } ]
+		raise: Error
+		withMessageText: 'probabilities should sum one in total'
+]
+
+{ #category : 'tests' }
+DeckTest >> test010CardsAreCreatedFollowingTheirProbabilities [
+
+	| aDeck counts aCard |
+	aDeck := Deck
+		         withCardCount: 1000
+		         andDistribution: {
+				         { 0.5. [ Cancellation new ] }.
+				         { 0.3. [ Repeat new ] }.
+				         { 0.2. [ Overload new ] } }.
+
+	counts := Dictionary new.
+	1000 timesRepeat: [
+		aCard := aDeck drawCard.
+		counts
+			at: aCard class
+			put: (counts at: aCard class ifAbsent: [ 0 ]) + 1 ].
+
+	self assert: ((counts at: Cancellation) between: 430 and: 570).
+	self assert: ((counts at: Repeat) between: 240 and: 360).
+	self assert: ((counts at: Overload) between: 140 and: 260)
+]

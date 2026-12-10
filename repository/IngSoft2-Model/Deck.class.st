@@ -14,6 +14,41 @@ Class {
 }
 
 { #category : 'instance creation' }
+Deck class >> randomCardFrom: aDistribution [
+
+	| aRandomNumber accumulatedProbability |
+	aRandomNumber := Random new next.
+	accumulatedProbability := 0.
+	aDistribution do: [ :eachProbability |
+		accumulatedProbability := accumulatedProbability
+		                          + eachProbability first.
+		aRandomNumber < accumulatedProbability ifTrue: [
+			^ eachProbability second value ] ].
+	^ aDistribution last second value
+]
+
+{ #category : 'validation' }
+Deck class >> verifyValidityOf: aDistribution [
+
+	| probabilitiesSum |
+	probabilitiesSum := aDistribution sum: [ :eachProbability |
+		                    eachProbability first ].
+	(probabilitiesSum closeTo: 1) ifFalse: [
+		Error signal: 'probabilities should sum one in total' ]
+]
+
+{ #category : 'instance creation' }
+Deck class >> withCardCount: anAmountOfCards andDistribution: aDistribution [
+
+	| someCards |
+	self verifyValidityOf: aDistribution.
+	someCards := OrderedCollection new.
+	anAmountOfCards timesRepeat: [
+		someCards add: (self randomCardFrom: aDistribution) ].
+	^ self withCards: someCards
+]
+
+{ #category : 'instance creation' }
 Deck class >> withCards: someCards [
 
 	^ self new initializeWithCards: someCards
