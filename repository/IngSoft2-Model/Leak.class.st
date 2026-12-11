@@ -11,6 +11,12 @@ Class {
 	#package : 'IngSoft2-Model'
 }
 
+{ #category : 'testing' }
+Leak >> hasEnded [
+
+	^ leakingShip isLeakingFuel not
+]
+
 { #category : 'playing' }
 Leak >> removeEffectsWith: aCardEnforcer [
 

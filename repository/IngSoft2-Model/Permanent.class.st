@@ -12,6 +12,12 @@ Permanent >> discardAfterPlayWith: aCardEnforcer [
 	^ self
 ]
 
+{ #category : 'testing' }
+Permanent >> hasEnded [
+
+	^ false
+]
+
 { #category : 'removing' }
 Permanent >> removeEffectsWith: aCardManager [ 
 	self subclassResponsibility

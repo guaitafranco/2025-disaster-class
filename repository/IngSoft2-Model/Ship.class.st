@@ -109,6 +109,12 @@ Ship >> initializeWith: aName and: aFuelAmount [
 	fuelConsumption := 1
 ]
 
+{ #category : 'testing' }
+Ship >> isLeakingFuel [
+
+	^ fuelConsumption > 1
+]
+
 { #category : 'as yet unclassified' }
 Ship >> loseTurn [
 

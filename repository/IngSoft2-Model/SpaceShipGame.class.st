@@ -221,6 +221,7 @@ SpaceShipGame >> playTurn [
 	diceThrow = dice maxThrow ifTrue: [ rewards applyTo: spaceshipToPlay ].
 	spaceshipToPlay playTurnIn: board withDiceResult: diceThrow.
 	board applyEffectTo: spaceshipToPlay.
+	cardEnforcer discardEndedCards.
 	turnManager advanceToNextPlayer
 ]
 

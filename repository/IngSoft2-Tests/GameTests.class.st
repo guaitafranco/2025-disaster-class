@@ -2474,3 +2474,34 @@ GameTests >> test076CancellationRemovesTheLeak [
 	self assert: (aGame positions at: 'Apollo') equals: 11.
 	self assert: aGame cardsInDiscardPile equals: 2
 ]
+
+{ #category : 'tests' }
+GameTests >> test077WhenTheLeakingShipRunsOutOfFuelTheLeakCardGoesToTheDiscardPile [
+
+	| someDice aGenerator aGame aLeakCard |
+	someDice := OrderedCollection with: (CustomDie withRolls: #( 5 )).
+	aGenerator := FixedCellGenerator withAllRegularCellAmount: 20.
+
+	aGame := SpaceShipGame
+		         withShipsNamed: #( 'Apollo' )
+		         playedWith: someDice
+		         createdWith: aGenerator
+		         withWormholesAt: 18
+		         and: 19
+		         onABoardSized: 20
+		         whichToParsecsIs: 100
+		         forLaps: 2
+		         withRewards: (FuelBuffReward by: 0)
+		         andDeck: {
+				         Leak new.
+				         NullCard new }.
+
+	aLeakCard := (aGame deckOf: 'Apollo') first.
+	aGame playCard: aLeakCard from: 'Apollo' to: 'Apollo'.
+
+	aGame playTurn.
+	self assert: aGame cardsInDiscardPile equals: 0.
+
+	aGame playTurn.
+	self assert: aGame cardsInDiscardPile equals: 1
+]

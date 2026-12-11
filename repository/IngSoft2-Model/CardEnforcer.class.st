@@ -81,6 +81,13 @@ CardEnforcer >> discard: aCard [
 	board discard: aCard
 ]
 
+{ #category : 'discarding' }
+CardEnforcer >> discardEndedCards [
+
+	(activeCards select: [ :eachCard | eachCard hasEnded ]) do: [
+		:eachCard | self disableCardEffect: eachCard ]
+]
+
 { #category : 'initialization' }
 CardEnforcer >> findShip: aShipName [
 	^ships detect: [ :ship | ship name = aShipName ]
