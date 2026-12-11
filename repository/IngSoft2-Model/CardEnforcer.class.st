@@ -59,7 +59,14 @@ CardEnforcer >> disableCardEffect: aCard [
 	activeCards
 		remove: aCard
 		ifAbsent: [ Error signal: 'There is no such active card' ].
-	aCard removeEffectsWith: self
+	aCard removeEffectsWith: self.
+	self discard: aCard
+]
+
+{ #category : 'discarding' }
+CardEnforcer >> discard: aCard [
+
+	board discard: aCard
 ]
 
 { #category : 'initialization' }
@@ -80,14 +87,14 @@ CardEnforcer >> initializeWithShips: someShips withBoard: aBoard withTurnManager
 ]
 
 { #category : 'initialization' }
-CardEnforcer >> playCard: aCard from: aShip target: aTarget [ 
+CardEnforcer >> playCard: aCard from: aShip target: aTarget [
+
 	nextShip := turnManager currentTurnsShip.
 	aCard verifyCanBePlayedBy: aShip with: turnManager.
 	aCard use: self from: aShip target: aTarget.
 	aShip useCard: aCard.
 	lastCard := aCard lastUsedCard: lastCard.
-	
-
+	aCard discardAfterPlayWith: self
 ]
 
 { #category : 'initialization' }

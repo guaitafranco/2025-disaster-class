@@ -76,6 +76,12 @@ Board >> applyLastCardEffectTo: aShip [
 ]
 
 { #category : 'cards' }
+Board >> discard: aCard [
+
+	deck discard: aCard
+]
+
+{ #category : 'cards' }
 Board >> giveCardTo: aShip [
 
 	deck giveCardTo: aShip

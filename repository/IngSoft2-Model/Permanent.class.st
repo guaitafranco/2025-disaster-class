@@ -5,6 +5,13 @@ Class {
 	#package : 'IngSoft2-Model'
 }
 
+{ #category : 'discarding' }
+Permanent >> discardAfterPlayWith: aCardEnforcer [
+
+	"A permanent card stays in play until its effect is removed"
+	^ self
+]
+
 { #category : 'removing' }
 Permanent >> removeEffectsWith: aCardManager [ 
 	self subclassResponsibility

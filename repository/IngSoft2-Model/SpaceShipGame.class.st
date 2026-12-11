@@ -56,6 +56,12 @@ SpaceShipGame class >> withShipsNamed: someShipNames playedWith: someDice onABoa
 ]
 
 { #category : 'accessing' }
+SpaceShipGame >> cardsInDiscardPile [
+
+	^ deck numberOfDiscardedCards
+]
+
+{ #category : 'accessing' }
 SpaceShipGame >> cardsLeftInDeck [
 
 	^ deck numberOfCards

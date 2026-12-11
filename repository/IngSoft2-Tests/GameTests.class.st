@@ -2162,3 +2162,99 @@ GameTests >> test066TheDefaultGameStartsWithADeckOfThirtyCards [
 
 	self assert: aGame cardsLeftInDeck equals: 26
 ]
+
+{ #category : 'tests' }
+GameTests >> test067WhenAnInstantaneousCardIsPlayedItGoesToTheDiscardPile [
+
+	| someDice aGenerator aGame aRepeatCard |
+	someDice := OrderedCollection with: (CustomDie withRolls: #( 2 )).
+	aGenerator := FixedCellGenerator withAllRegularCellAmount: 10.
+
+	aGame := SpaceShipGame
+		         withShipsNamed: #( 'Apollo' )
+		         playedWith: someDice
+		         createdWith: aGenerator
+		         withWormholesAt: 8
+		         and: 9
+		         onABoardSized: 10
+		         whichToParsecsIs: 100
+		         forLaps: 1
+		         withRewards: (FuelBuffReward by: 0)
+		         andDeck: {
+				         Repeat new.
+				         NullCard new }.
+
+	aRepeatCard := (aGame deckOf: 'Apollo') first.
+	aGame playCard: aRepeatCard from: 'Apollo' to: 'Apollo'.
+
+	self assert: aGame cardsInDiscardPile equals: 1.
+	self deny: ((aGame deckOf: 'Apollo') includes: aRepeatCard)
+]
+
+{ #category : 'tests' }
+GameTests >> test068WhenAPermanentCardIsPlayedItStaysInPlayUntilItIsCancelled [
+
+	| someDice aGenerator aGame anAccelerationCard aCancellationCard |
+	someDice := OrderedCollection with: (CustomDie withRolls: #( 2 )).
+	aGenerator := FixedCellGenerator withAllRegularCellAmount: 10.
+
+	aGame := SpaceShipGame
+		         withShipsNamed: #( 'Apollo' )
+		         playedWith: someDice
+		         createdWith: aGenerator
+		         withWormholesAt: 8
+		         and: 9
+		         onABoardSized: 10
+		         whichToParsecsIs: 100
+		         forLaps: 1
+		         withRewards: (FuelBuffReward by: 0)
+		         andDeck: {
+				         Acceleration new.
+				         Cancellation new }.
+
+	anAccelerationCard := (aGame deckOf: 'Apollo') first.
+	aCancellationCard := (aGame deckOf: 'Apollo') second.
+
+	aGame playCard: anAccelerationCard from: 'Apollo' to: nil.
+	self assert: aGame cardsInDiscardPile equals: 0.
+
+	aGame
+		playCard: aCancellationCard
+		from: 'Apollo'
+		to: anAccelerationCard.
+	self assert: aGame cardsInDiscardPile equals: 2
+]
+
+{ #category : 'tests' }
+GameTests >> test069WhenTheDeckRunsOutTheCardCellGivesACardFromTheDiscardPile [
+
+	| someDice someCells aGenerator aGame aRepeatCard |
+	someDice := OrderedCollection with: (CustomDie withRolls: #( 9 10 )).
+	someCells := (1 to: 20) collect: [ :i | RegularCell new ].
+	someCells at: 10 put: CardCell new.
+	aGenerator := FixedCellGenerator cells: someCells.
+
+	aGame := SpaceShipGame
+		         withShipsNamed: #( 'Gon' )
+		         playedWith: someDice
+		         createdWith: aGenerator
+		         withWormholesAt: 18
+		         and: 19
+		         onABoardSized: 20
+		         whichToParsecsIs: 100
+		         forLaps: 2
+		         withRewards: (FuelBuffReward by: 0)
+		         andDeck: {
+				         Repeat new.
+				         NullCard new }.
+
+	aRepeatCard := (aGame deckOf: 'Gon') first.
+	aGame playCard: aRepeatCard from: 'Gon' to: 'Gon'.
+	self assert: aGame cardsLeftInDeck equals: 0.
+	self assert: aGame cardsInDiscardPile equals: 1.
+
+	aGame playTurn.
+
+	self assert: ((aGame deckOf: 'Gon') includes: aRepeatCard).
+	self assert: aGame cardsInDiscardPile equals: 0
+]

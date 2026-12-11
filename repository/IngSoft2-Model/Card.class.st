@@ -8,6 +8,12 @@ Class {
 	#package : 'IngSoft2-Model'
 }
 
+{ #category : 'discarding' }
+Card >> discardAfterPlayWith: aCardEnforcer [
+
+	aCardEnforcer discard: self
+]
+
 { #category : 'as yet unclassified' }
 Card >> lastUsedCard: aCard [ 
 
