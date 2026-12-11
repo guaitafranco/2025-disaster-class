@@ -2374,3 +2374,103 @@ GameTests >> test073NitroIsInstantaneousSoItCanBePlayedWhenItIsNotYourTurn [
 	self assert: (aGame positions at: 'Orion') equals: 3.
 	self assert: aGame cardsInDiscardPile equals: 1
 ]
+
+{ #category : 'tests' }
+GameTests >> test074LeakDoublesTheFuelConsumptionOfTheChosenShip [
+
+	| someDice aGenerator aGame aLeakCard |
+	someDice := OrderedCollection with: (CustomDie withRolls: #( 5 )).
+	aGenerator := FixedCellGenerator withAllRegularCellAmount: 20.
+
+	aGame := SpaceShipGame
+		         withShipsNamed: #( 'Apollo' 'Orion' )
+		         playedWith: someDice
+		         createdWith: aGenerator
+		         withWormholesAt: 18
+		         and: 19
+		         onABoardSized: 20
+		         whichToParsecsIs: 100
+		         forLaps: 2
+		         withRewards: (FuelBuffReward by: 0)
+		         andDeck: {
+				         Leak new.
+				         NullCard new }.
+
+	aLeakCard := (aGame deckOf: 'Apollo') first.
+	aGame playCard: aLeakCard from: 'Apollo' to: 'Orion'.
+
+	aGame playTurn. "Apollo moves 5 and uses 5 of its 10 fuel"
+	aGame playTurn. "Orion moves 5 but uses all its 10 fuel"
+	aGame playTurn. "Apollo moves 5 and uses its last 5 fuel"
+	aGame playTurn. "Orion needs 10 fuel, has none and goes back to the start"
+
+	self assert: (aGame positions at: 'Apollo') equals: 11.
+	self assert: (aGame positions at: 'Orion') equals: 1
+]
+
+{ #category : 'tests' }
+GameTests >> test075TheLeakEndsWhenTheShipRunsOutOfFuelOnce [
+
+	| someDice aGenerator aGame aLeakCard |
+	someDice := OrderedCollection with: (CustomDie withRolls: #( 5 )).
+	aGenerator := FixedCellGenerator withAllRegularCellAmount: 20.
+
+	aGame := SpaceShipGame
+		         withShipsNamed: #( 'Apollo' )
+		         playedWith: someDice
+		         createdWith: aGenerator
+		         withWormholesAt: 18
+		         and: 19
+		         onABoardSized: 20
+		         whichToParsecsIs: 100
+		         forLaps: 2
+		         withRewards: (FuelBuffReward by: 0)
+		         andDeck: {
+				         Leak new.
+				         NullCard new }.
+
+	aLeakCard := (aGame deckOf: 'Apollo') first.
+	aGame playCard: aLeakCard from: 'Apollo' to: 'Apollo'.
+
+	aGame playTurn. "moves 5 and uses all its 10 fuel"
+	aGame playTurn. "runs out of fuel: back to the start, refuels and loses 2 turns"
+	aGame playTurn.
+	aGame playTurn.
+	aGame playTurn. "the leak is over: moves 5 and uses 5 fuel"
+	aGame playTurn. "moves 5 and uses its last 5 fuel"
+
+	self assert: (aGame positions at: 'Apollo') equals: 11
+]
+
+{ #category : 'tests' }
+GameTests >> test076CancellationRemovesTheLeak [
+
+	| someDice aGenerator aGame aLeakCard aCancellationCard |
+	someDice := OrderedCollection with: (CustomDie withRolls: #( 5 )).
+	aGenerator := FixedCellGenerator withAllRegularCellAmount: 20.
+
+	aGame := SpaceShipGame
+		         withShipsNamed: #( 'Apollo' )
+		         playedWith: someDice
+		         createdWith: aGenerator
+		         withWormholesAt: 18
+		         and: 19
+		         onABoardSized: 20
+		         whichToParsecsIs: 100
+		         forLaps: 2
+		         withRewards: (FuelBuffReward by: 0)
+		         andDeck: {
+				         Leak new.
+				         Cancellation new }.
+
+	aLeakCard := (aGame deckOf: 'Apollo') first.
+	aCancellationCard := (aGame deckOf: 'Apollo') second.
+	aGame playCard: aLeakCard from: 'Apollo' to: 'Apollo'.
+	aGame playCard: aCancellationCard from: 'Apollo' to: aLeakCard.
+
+	aGame playTurn.
+	aGame playTurn.
+
+	self assert: (aGame positions at: 'Apollo') equals: 11.
+	self assert: aGame cardsInDiscardPile equals: 2
+]

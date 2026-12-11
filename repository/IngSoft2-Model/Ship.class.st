@@ -11,7 +11,8 @@ Class {
 		'requiredRoll',
 		'ally',
 		'diceBoost',
-		'boostedTurns'
+		'boostedTurns',
+		'fuelConsumption'
 	],
 	#category : 'IngSoft2-Model',
 	#package : 'IngSoft2-Model'
@@ -35,6 +36,7 @@ Ship >> applyPenaltyIn: aBoard [
 	self refuel.
 	self loseTurn.
 	self loseTurn.
+	self stopLeakingFuel.
 	aBoard moveShipToStart: self
 ]
 
@@ -103,7 +105,8 @@ Ship >> initializeWith: aName and: aFuelAmount [
 	requiredRoll := 0.
 	ally := NullShip new.
 	diceBoost := 0.
-	boostedTurns := 0
+	boostedTurns := 0.
+	fuelConsumption := 1
 ]
 
 { #category : 'as yet unclassified' }
@@ -121,9 +124,11 @@ Ship >> lostATurn [
 { #category : 'as yet unclassified' }
 Ship >> move: anAmount in: aBoard [
 
-	self useAllyFuelIfNecessary: anAmount in: aBoard.
-	fuel < anAmount abs ifTrue: [ ^ self applyPenaltyIn: aBoard ].
-	self consumeFuel: anAmount.
+	| fuelNeeded |
+	fuelNeeded := anAmount abs * fuelConsumption.
+	self useAllyFuelIfNecessary: fuelNeeded in: aBoard.
+	fuel < fuelNeeded ifTrue: [ ^ self applyPenaltyIn: aBoard ].
+	self consumeFuel: fuelNeeded.
 	aBoard moveShip: self by: anAmount
 ]
 
@@ -148,6 +153,18 @@ Ship >> playTurnIn: aBoard withDiceResult: aDiceResult [
 Ship >> refuel [
 
 	fuel := fuelCapacity
+]
+
+{ #category : 'effects' }
+Ship >> startLeakingFuel [
+
+	fuelConsumption := 2
+]
+
+{ #category : 'effects' }
+Ship >> stopLeakingFuel [
+
+	fuelConsumption := 1
 ]
 
 { #category : 'as yet unclassified' }

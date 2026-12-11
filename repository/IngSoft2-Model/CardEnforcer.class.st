@@ -40,6 +40,12 @@ CardEnforcer >> applyLastCardEffectTo: aShip [
 ]
 
 { #category : 'effects' }
+CardEnforcer >> applyLeakEffectTo: aShip [
+
+	aShip startLeakingFuel
+]
+
+{ #category : 'effects' }
 CardEnforcer >> applyNitroEffectTo: aShip [
 
 	aShip boostDiceResultBy: 3 forTurns: 3
