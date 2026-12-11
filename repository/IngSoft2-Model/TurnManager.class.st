@@ -1,3 +1,6 @@
+"
+I know whose turn it is and I pass the turn to the next ship.
+"
 Class {
 	#name : 'TurnManager',
 	#superclass : 'Object',

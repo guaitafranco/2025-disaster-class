@@ -1,3 +1,6 @@
+"
+I am the position of a ship in the ranking: the laps it completed and the cell where it is. I know if I am ahead of another position.
+"
 Class {
 	#name : 'Position',
 	#superclass : 'Object',

@@ -1,3 +1,6 @@
+"
+I am a cell that moves all the other ships some cells back when a ship lands on me.
+"
 Class {
 	#name : 'MoonWalkCell',
 	#superclass : 'Cell',

@@ -1,3 +1,6 @@
+"
+I am in charge of playing the cards. I check that a card can be played, apply its effect on the ships, keep the active permanent cards and send the used cards to the discard pile. I also remember the last card played, for Redo.
+"
 Class {
 	#name : 'CardEnforcer',
 	#superclass : 'Object',

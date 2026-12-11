@@ -1,3 +1,6 @@
+"
+I am a distance in light years. I can convert myself to cells of a board (3 light years are 1 parsec).
+"
 Class {
 	#name : 'Lightyears',
 	#superclass : 'Object',

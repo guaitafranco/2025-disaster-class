@@ -1,3 +1,6 @@
+"
+I am a permanent card. I make the ship that plays me and the chosen ship allies: when one of them does not have enough fuel to move, it takes fuel from the other one.
+"
 Class {
 	#name : 'Ally',
 	#superclass : 'Permanent',

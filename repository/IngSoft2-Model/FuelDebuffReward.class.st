@@ -1,3 +1,6 @@
+"
+I am a reward that takes fuel from a ship.
+"
 Class {
 	#name : 'FuelDebuffReward',
 	#superclass : 'Reward',

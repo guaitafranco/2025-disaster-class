@@ -1,3 +1,6 @@
+"
+I am a cell of the board and I hold the ships that are on me. Each kind of cell defines its own effect on the ship that lands on it (applyEffectTo:in:).
+"
 Class {
 	#name : 'Cell',
 	#superclass : 'Object',

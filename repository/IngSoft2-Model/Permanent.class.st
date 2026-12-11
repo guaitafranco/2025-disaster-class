@@ -1,3 +1,6 @@
+"
+I am a card that can only be played in the turn of the ship that plays me. My effect stays active until a Cancellation card removes it, or until it ends by itself (hasEnded). Then I go to the discard pile.
+"
 Class {
 	#name : 'Permanent',
 	#superclass : 'Card',

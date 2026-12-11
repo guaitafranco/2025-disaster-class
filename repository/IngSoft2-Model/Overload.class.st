@@ -1,3 +1,6 @@
+"
+I am a permanent card. While I am active, the chosen ship subtracts 2 from its dice result.
+"
 Class {
 	#name : 'Overload',
 	#superclass : 'Permanent',

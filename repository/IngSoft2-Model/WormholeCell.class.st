@@ -1,3 +1,6 @@
+"
+I am one end of a wormhole. The ship that lands on me appears in the linked wormhole cell.
+"
 Class {
 	#name : 'WormholeCell',
 	#superclass : 'Cell',

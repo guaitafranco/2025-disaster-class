@@ -1,3 +1,6 @@
+"
+I am a reward that a ship gets when it rolls the maximum possible result.
+"
 Class {
 	#name : 'Reward',
 	#superclass : 'Object',

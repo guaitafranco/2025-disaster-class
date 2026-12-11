@@ -1,3 +1,6 @@
+"
+I am a permanent card. While I am active, every ship adds 1 to its dice result.
+"
 Class {
 	#name : 'Acceleration',
 	#superclass : 'Permanent',

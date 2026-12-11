@@ -1,3 +1,6 @@
+"
+I am a null object that represents the absence of a ship, for example the ally of a ship without allies. I do nothing and I have no fuel to give.
+"
 Class {
 	#name : 'NullShip',
 	#superclass : 'Object',

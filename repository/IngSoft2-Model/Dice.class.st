@@ -1,3 +1,6 @@
+"
+I am a group of dice that are thrown together. My result is the sum of all the dice.
+"
 Class {
 	#name : 'Dice',
 	#superclass : 'Object',

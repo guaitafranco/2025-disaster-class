@@ -1,3 +1,6 @@
+"
+I am an instantaneous card. I remove the effect of an active permanent card, which then goes to the discard pile.
+"
 Class {
 	#name : 'Cancellation',
 	#superclass : 'Instantaneous',

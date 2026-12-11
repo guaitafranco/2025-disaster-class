@@ -1,3 +1,6 @@
+"
+I am a die with a number of sides (at least 2). I return a random number between 1 and my number of sides.
+"
 Class {
 	#name : 'Die',
 	#superclass : 'Object',

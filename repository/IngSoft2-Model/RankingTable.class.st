@@ -1,3 +1,6 @@
+"
+I sort the ships by their position on the board, first by completed laps and then by cell, and I return their names in that order.
+"
 Class {
 	#name : 'RankingTable',
 	#superclass : 'Object',

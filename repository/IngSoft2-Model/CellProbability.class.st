@@ -1,3 +1,6 @@
+"
+I am the probability range of one kind of cell inside a CellGenerator. If the random number falls in my range, I create my cell.
+"
 Class {
 	#name : 'CellProbability',
 	#superclass : 'Object',

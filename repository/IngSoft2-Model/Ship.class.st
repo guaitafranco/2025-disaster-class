@@ -1,3 +1,7 @@
+"
+I am a spaceship that plays the game. I have fuel, the cards in my hand, the effects that change my dice result (adjustments, Nitro boost, required roll) and my fuel consumption (doubled by Leak).
+When I do not have enough fuel to move, I go back to the start, refuel and lose 2 turns.
+"
 Class {
 	#name : 'Ship',
 	#superclass : 'Object',

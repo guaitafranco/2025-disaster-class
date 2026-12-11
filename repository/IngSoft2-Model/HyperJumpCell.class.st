@@ -1,3 +1,6 @@
+"
+I am a cell that moves the ship that lands on me forward by a distance in parsecs or light years. I use my distances one after the other, in a cycle.
+"
 Class {
 	#name : 'HyperJumpCell',
 	#superclass : 'Cell',

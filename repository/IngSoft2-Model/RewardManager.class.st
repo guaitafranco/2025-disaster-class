@@ -1,3 +1,6 @@
+"
+I choose a reward at random, following the probability of each reward, and I apply it to a ship.
+"
 Class {
 	#name : 'RewardManager',
 	#superclass : 'Object',

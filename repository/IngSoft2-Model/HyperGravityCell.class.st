@@ -1,3 +1,6 @@
+"
+I am a cell with a required roll. The ship that lands on me can only move again when it rolls at least that number.
+"
 Class {
 	#name : 'HyperGravityCell',
 	#superclass : 'Cell',

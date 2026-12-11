@@ -1,3 +1,6 @@
+"
+I am a distance in parsecs. I can convert myself to cells of a board.
+"
 Class {
 	#name : 'Parsecs',
 	#superclass : 'Object',

@@ -1,3 +1,7 @@
+"
+I am the game. I create the dice, the ships, the deck and the board, and I coordinate the turns: in each turn the current ship throws the dice, moves and gets the effect of the cell where it lands.
+The ships play their cards through me. The game is over when a ship completes all the laps.
+"
 Class {
 	#name : 'SpaceShipGame',
 	#superclass : 'Object',

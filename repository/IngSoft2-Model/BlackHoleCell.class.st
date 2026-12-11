@@ -1,3 +1,6 @@
+"
+I am a cell that moves the ship that lands on me 4 cells back.
+"
 Class {
 	#name : 'BlackHoleCell',
 	#superclass : 'Cell',

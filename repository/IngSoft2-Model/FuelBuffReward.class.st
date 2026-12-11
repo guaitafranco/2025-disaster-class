@@ -1,3 +1,6 @@
+"
+I am a reward that increases the fuel capacity of a ship.
+"
 Class {
 	#name : 'FuelBuffReward',
 	#superclass : 'Reward',

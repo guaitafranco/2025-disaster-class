@@ -1,3 +1,6 @@
+"
+I create the cells of the board. I receive the number of cells and a distribution ({ probability. cell creation block }) and I create each cell at random following it. The probabilities must sum one.
+"
 Class {
 	#name : 'CellGenerator',
 	#superclass : 'Object',

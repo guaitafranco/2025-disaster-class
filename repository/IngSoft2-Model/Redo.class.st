@@ -1,3 +1,6 @@
+"
+I am a card that plays again the last card that was played, with a new target. If no card was played before, I cannot be played.
+"
 Class {
 	#name : 'Redo',
 	#superclass : 'Card',

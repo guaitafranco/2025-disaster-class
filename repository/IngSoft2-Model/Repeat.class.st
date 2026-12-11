@@ -1,3 +1,6 @@
+"
+I am an instantaneous card. I apply again the effect of the last cell where a ship landed, to the chosen ship.
+"
 Class {
 	#name : 'Repeat',
 	#superclass : 'Instantaneous',

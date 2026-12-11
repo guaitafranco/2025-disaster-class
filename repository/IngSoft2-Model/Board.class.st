@@ -1,3 +1,7 @@
+"
+I am the circular board of the game. I hold the cells and I know in which cell each ship is, how many laps each ship completed and the last cell where a ship landed.
+I move the ships (counting a lap when they go past the last cell), apply the effect of the cells and give the cards of the deck to the ships.
+"
 Class {
 	#name : 'Board',
 	#superclass : 'Object',
