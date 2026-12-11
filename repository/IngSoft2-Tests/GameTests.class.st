@@ -2004,3 +2004,30 @@ GameTests >> test061WhenRepeatCardIsUsedThenBlackHoleEffectIsAppliedAgainToTarge
 	self assert: (aGame positions at: aShip) equals: 2.
 	self assert: (aGame positions at: anotherShip) equals: 7
 ]
+
+{ #category : 'tests' }
+GameTests >> test062WhenRepeatCardIsUsedBeforeAnyShipLandsNothingHappens [
+
+	| someDice aGenerator aGame aRepeatCard |
+	someDice := OrderedCollection with: (CustomDie withRolls: #( 2 )).
+	aGenerator := FixedCellGenerator withAllRegularCellAmount: 10.
+
+	aGame := SpaceShipGame
+		         withShipsNamed: #( 'Apollo' )
+		         playedWith: someDice
+		         createdWith: aGenerator
+		         withWormholesAt: 8
+		         and: 9
+		         onABoardSized: 10
+		         whichToParsecsIs: 100
+		         forLaps: 1
+		         withRewards: (FuelBuffReward by: 0)
+		         andDeck: {
+				         Repeat new.
+				         NullCard new }.
+
+	aRepeatCard := (aGame deckOf: 'Apollo') first.
+	aGame playCard: aRepeatCard from: 'Apollo' to: 'Apollo'.
+
+	self assert: (aGame positions at: 'Apollo') equals: 1
+]

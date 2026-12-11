@@ -91,7 +91,7 @@ Board >> indexOfCellContaining: aShip [
 Board >> initializeWith: someShips lengthInParsecs: aLengthInParsecs laps: aLapCount wormholeStart: aWormholeStartLocation wormholeEnd: aWormholeEndLocation CellGenerator: aCellGenerator andCards: someCards [
 
 	ships := someShips.
-	lastCellLanded := RegularCell initialize.
+	lastCellLanded := RegularCell new.
 	lapsToWin := aLapCount.
 	lengthInParsecs := aLengthInParsecs.
 	lapsPerShip := Dictionary
