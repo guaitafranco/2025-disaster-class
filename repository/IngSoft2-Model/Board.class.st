@@ -7,8 +7,8 @@ Class {
 		'lapsToWin',
 		'lengthInParsecs',
 		'lapsPerShip',
-		'possibleCards',
-		'lastCellLanded'
+		'lastCellLanded',
+		'deck'
 	],
 	#category : 'IngSoft2-Model',
 	#package : 'IngSoft2-Model'
@@ -34,10 +34,10 @@ Board class >> validateIsPositive: aLengthInParsecs and: aLapCount andAlsoStart:
 ]
 
 { #category : 'instance creation' }
-Board class >> withShips: someShips boardSize: aBoardSize lengthInParsecs: aLengthInParsecs lapsToWin: aLapCount wormholeStart: aWormholeStartLocation wormholeEnd: aWormholeEndLocation cellGenerator: aCellGenerator cards: someCards [
+Board class >> withShips: someShips boardSize: aBoardSize lengthInParsecs: aLengthInParsecs lapsToWin: aLapCount wormholeStart: aWormholeStartLocation wormholeEnd: aWormholeEndLocation cellGenerator: aCellGenerator deck: aDeck [
 
 	self
-		validateIsPositive:aLengthInParsecs
+		validateIsPositive: aLengthInParsecs
 		and: aLapCount
 		andAlsoStart: aWormholeStartLocation
 		andEnd: aWormholeEndLocation
@@ -49,8 +49,8 @@ Board class >> withShips: someShips boardSize: aBoardSize lengthInParsecs: aLeng
 		  laps: aLapCount
 		  wormholeStart: aWormholeStartLocation
 		  wormholeEnd: aWormholeEndLocation
-		  CellGenerator: aCellGenerator
-		  andCards: someCards
+		  cellGenerator: aCellGenerator
+		  andDeck: aDeck
 ]
 
 { #category : 'removing' }
@@ -75,6 +75,12 @@ Board >> applyLastCardEffectTo: aShip [
 	lastCellLanded applyEffectTo: aShip in: self
 ]
 
+{ #category : 'cards' }
+Board >> giveCardTo: aShip [
+
+	deck giveCardTo: aShip
+]
+
 { #category : 'initialization' }
 Board >> incrementLapsFor: aShip [
 
@@ -88,7 +94,7 @@ Board >> indexOfCellContaining: aShip [
 ]
 
 { #category : 'initialization' }
-Board >> initializeWith: someShips lengthInParsecs: aLengthInParsecs laps: aLapCount wormholeStart: aWormholeStartLocation wormholeEnd: aWormholeEndLocation CellGenerator: aCellGenerator andCards: someCards [
+Board >> initializeWith: someShips lengthInParsecs: aLengthInParsecs laps: aLapCount wormholeStart: aWormholeStartLocation wormholeEnd: aWormholeEndLocation cellGenerator: aCellGenerator andDeck: aDeck [
 
 	ships := someShips.
 	lastCellLanded := RegularCell new.
@@ -97,7 +103,7 @@ Board >> initializeWith: someShips lengthInParsecs: aLengthInParsecs laps: aLapC
 	lapsPerShip := Dictionary
 		               newFromKeys: ships
 		               andValues: (someShips collect: [ :_ | 0 ]).
-	possibleCards := someCards.
+	deck := aDeck.
 	map := aCellGenerator generate.
 	WormholeCell
 		newPairIn: map
@@ -160,12 +166,6 @@ Board >> parsecsPerCell [
 Board >> placeAllShipsAtStart: someShips [
 
 	(map at: 1) entersAll: someShips
-]
-
-{ #category : 'as yet unclassified' }
-Board >> possibleCards [
-
-	^ possibleCards
 ]
 
 { #category : 'removing' }

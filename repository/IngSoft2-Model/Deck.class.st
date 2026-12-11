@@ -69,6 +69,12 @@ Deck >> drawCard [
 	^ cards removeFirst
 ]
 
+{ #category : 'drawing' }
+Deck >> giveCardTo: aShip [
+
+	self hasCards ifTrue: [ aShip giveCard: self drawCard ]
+]
+
 { #category : 'testing' }
 Deck >> hasCards [
 

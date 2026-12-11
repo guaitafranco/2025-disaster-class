@@ -6,9 +6,9 @@ Class {
 		'dice',
 		'ships',
 		'cardEnforcer',
-		'availableCards',
 		'turnManager',
-		'rewards'
+		'rewards',
+		'deck'
 	],
 	#category : 'IngSoft2-Model',
 	#package : 'IngSoft2-Model'
@@ -55,10 +55,38 @@ SpaceShipGame class >> withShipsNamed: someShipNames playedWith: someDice onABoa
 		  and: aSecondWormholeLocation
 ]
 
+{ #category : 'accessing' }
+SpaceShipGame >> cardsLeftInDeck [
+
+	^ deck numberOfCards
+]
+
+{ #category : 'initialization' }
+SpaceShipGame >> createDefaultDeck [
+
+	^ Deck
+		  withCardCount: 30
+		  andDistribution: {
+				  { 0.2. [ Cancellation new ] }.
+				  { 0.15. [ Repeat new ] }.
+				  { 0.15. [ Acceleration new ] }.
+				  { 0.15. [ Ally new ] }.
+				  { 0.15. [ Overload new ] }.
+				  { 0.2. [ Redo new ] } }
+]
+
 { #category : 'as yet unclassified' }
 SpaceShipGame >> currentTurnsShip [
 
 	^  turnManager currentTurnsShip 
+]
+
+{ #category : 'initialization' }
+SpaceShipGame >> dealTwoCardsToEachShip [
+
+	ships do: [ :eachShip |
+		deck giveCardTo: eachShip.
+		deck giveCardTo: eachShip ]
 ]
 
 { #category : 'testing' }
@@ -81,20 +109,18 @@ SpaceShipGame >> initializeWith: someShipNames withDice: someDice withGenerator:
 	dice := Dice with: someDice.
 	ships := someShipNames collect: [ :eachName |
 		         Ship withName: eachName and: 2 * dice maxThrow ].
-	ships do: [ :player |
-		player
-			giveCard: aDeckOfCards first deepCopy;
-			giveCard: aDeckOfCards second deepCopy ].
+	deck := Deck withCards: aDeckOfCards.
+	self dealTwoCardsToEachShip.
 
 	board := Board
 		         withShips: ships
-					boardSize: aBoardSize 
+		         boardSize: aBoardSize
 		         lengthInParsecs: aLengthInParsecs
 		         lapsToWin: aLapCount
 		         wormholeStart: aWormholeStartLocation
 		         wormholeEnd: aWormholeEndLocation
 		         cellGenerator: aCellGenerator
-		         cards: aDeckOfCards.
+		         deck: deck.
 	turnManager := TurnManager withShips: ships.
 	rewards := someRewards.
 	cardEnforcer := CardEnforcer
@@ -141,20 +167,11 @@ SpaceShipGame >> initializeWithShipNames: someShipNames dice: someDice boardSize
 	rewards := RewardManager with: {
 			           ((FuelBuffReward by: 1) -> 0.2).
 			           ((FuelDebuffReward by: 1) -> 0.8) }.
-	availableCards := {
-		                  Cancellation new.
-		                  Repeat new.
-		                  Acceleration new.
-		                  Ally new.
-		                  Overload new.
-		                  Redo new }.
 	dice := Dice with: someDice.
 	ships := someShipNames collect: [ :eachName |
 		         Ship withName: eachName and: 2 * dice maxThrow ].
-	ships do: [ :player |
-		player
-			giveCard: availableCards atRandom;
-			giveCard: availableCards atRandom ].
+	deck := self createDefaultDeck.
+	self dealTwoCardsToEachShip.
 	board := Board
 		         withShips: ships
 		         boardSize: aBoardSize
@@ -163,7 +180,7 @@ SpaceShipGame >> initializeWithShipNames: someShipNames dice: someDice boardSize
 		         wormholeStart: aWormholeStartLocation
 		         wormholeEnd: aWormholeEndLocation
 		         cellGenerator: aCellGenerator
-		         cards: availableCards.
+		         deck: deck.
 	turnManager := TurnManager withShips: ships.
 	board placeAllShipsAtStart: ships
 ]

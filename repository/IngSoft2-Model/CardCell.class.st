@@ -8,5 +8,5 @@ Class {
 { #category : 'as yet unclassified' }
 CardCell >> applyEffectTo: aShip in: aBoard [
 
-	aShip giveCard: aBoard possibleCards atRandom
+	aBoard giveCardTo: aShip
 ]

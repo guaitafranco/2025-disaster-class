@@ -1043,6 +1043,7 @@ GameTests >> test032CardGivingCellGivesOneMoreCardToAShip [
 		         withRewards: (FuelBuffReward by: 0)
 		         andDeck: {
 				         NullCard new.
+				         NullCard new.
 				         NullCard new }.
 
 	aShip := aGame ships first.
@@ -1385,6 +1386,8 @@ GameTests >> test045CancellationRemovesOverloadEffectWhileGameHasTwoShipsPlaying
 		        withRewards: (FuelBuffReward by: 0)
 		        andDeck: {
 				        Overload new.
+				        Cancellation new.
+				        Overload new.
 				        Cancellation new }.
 
 	shipA := game ships first.
@@ -1590,6 +1593,8 @@ GameTests >> test050WhenShipFallsOnBlackHoleCellAndARepeatCardIsUsedThenBlackHol
 		         withRewards: (FuelBuffReward by: 0)
 		         andDeck: {
 				         Repeat new.
+				         Repeat new.
+				         Repeat new.
 				         Repeat new }.
 
 	apollo := aGame findShip: 'Apollo'.
@@ -1624,6 +1629,8 @@ GameTests >> test051WhenRedoCardIsPlayedTwiceTheEffectIsAppliedTwice [
                  forLaps: 1
                  withRewards: (FuelBuffReward by: 0)
                  andDeck: {
+                         Overload new.
+                         Redo new.
                          Overload new.
                          Redo new }.
 
@@ -1669,6 +1676,8 @@ GameTests >> test052CancellationCardCanBeUsedBeforeTurnAndCanceltsEffect [
 		         forLaps: 1
 		         withRewards: (FuelBuffReward by: 0)
 		         andDeck: {
+				         Overload new.
+				         Cancellation new.
 				         Overload new.
 				         Cancellation new }.
 
@@ -1726,6 +1735,8 @@ GameTests >> test054CancellationCardCannotBeUsedIfTargetCardWasNotPlayed [
 		forLaps: 1
 		withRewards: (FuelBuffReward by: 0)
 		andDeck: {
+			Overload new.
+			Cancellation new.
 			Overload new.
 			Cancellation new }.
 
@@ -1910,6 +1921,8 @@ GameTests >> test059WhenCancellationCardIsUsedAndThenRedoneItCancelsTheNewTarget
 		         andDeck: {
 				         Acceleration new.
 				         Cancellation new.
+				         Acceleration new.
+				         Cancellation new.
 				         Redo new }.
 
 	aShip := 'Apollo'.
@@ -1991,6 +2004,8 @@ GameTests >> test061WhenRepeatCardIsUsedThenBlackHoleEffectIsAppliedAgainToTarge
 		         andDeck: {
 				         Repeat new.
 				         Overload new.
+				         Repeat new.
+				         Overload new.
 				         Ally new }.
 
 	aShip := 'Apollo'.
@@ -2030,4 +2045,120 @@ GameTests >> test062WhenRepeatCardIsUsedBeforeAnyShipLandsNothingHappens [
 	aGame playCard: aRepeatCard from: 'Apollo' to: 'Apollo'.
 
 	self assert: (aGame positions at: 'Apollo') equals: 1
+]
+
+{ #category : 'tests' }
+GameTests >> test063ShipsDrawTheirInitialCardsFromTheDeckInOrder [
+
+	| someDice aGenerator anOverload aCancellation aRepeat aRedo aGame |
+	someDice := OrderedCollection with: (CustomDie withRolls: #( 2 )).
+	aGenerator := FixedCellGenerator withAllRegularCellAmount: 10.
+	anOverload := Overload new.
+	aCancellation := Cancellation new.
+	aRepeat := Repeat new.
+	aRedo := Redo new.
+
+	aGame := SpaceShipGame
+		         withShipsNamed: #( 'Apollo' 'Orion' )
+		         playedWith: someDice
+		         createdWith: aGenerator
+		         withWormholesAt: 8
+		         and: 9
+		         onABoardSized: 10
+		         whichToParsecsIs: 100
+		         forLaps: 1
+		         withRewards: (FuelBuffReward by: 0)
+		         andDeck: {
+				         anOverload.
+				         aCancellation.
+				         aRepeat.
+				         aRedo.
+				         Ally new }.
+
+	self
+		assert: (aGame deckOf: 'Apollo') asArray
+		equals: {
+				anOverload.
+				aCancellation }.
+	self
+		assert: (aGame deckOf: 'Orion') asArray
+		equals: {
+				aRepeat.
+				aRedo }.
+	self assert: aGame cardsLeftInDeck equals: 1
+]
+
+{ #category : 'tests' }
+GameTests >> test064CardCellGivesTheNextCardOfTheDeck [
+
+	| someDice someCells aGenerator aRepeat aGame |
+	someDice := OrderedCollection with: (CustomDie withRolls: #( 9 10 )).
+	someCells := (1 to: 20) collect: [ :i | RegularCell new ].
+	someCells at: 10 put: CardCell new.
+	aGenerator := FixedCellGenerator cells: someCells.
+	aRepeat := Repeat new.
+
+	aGame := SpaceShipGame
+		         withShipsNamed: #( 'Gon' )
+		         playedWith: someDice
+		         createdWith: aGenerator
+		         withWormholesAt: 18
+		         and: 19
+		         onABoardSized: 20
+		         whichToParsecsIs: 100
+		         forLaps: 2
+		         withRewards: (FuelBuffReward by: 0)
+		         andDeck: {
+				         NullCard new.
+				         NullCard new.
+				         aRepeat }.
+
+	aGame playTurn.
+
+	self assert: ((aGame deckOf: 'Gon') includes: aRepeat).
+	self assert: aGame cardsLeftInDeck equals: 0
+]
+
+{ #category : 'tests' }
+GameTests >> test065WhenThereAreNoCardsLeftTheCardCellGivesNothing [
+
+	| someDice someCells aGenerator aGame |
+	someDice := OrderedCollection with: (CustomDie withRolls: #( 9 10 )).
+	someCells := (1 to: 20) collect: [ :i | RegularCell new ].
+	someCells at: 10 put: CardCell new.
+	aGenerator := FixedCellGenerator cells: someCells.
+
+	aGame := SpaceShipGame
+		         withShipsNamed: #( 'Gon' )
+		         playedWith: someDice
+		         createdWith: aGenerator
+		         withWormholesAt: 18
+		         and: 19
+		         onABoardSized: 20
+		         whichToParsecsIs: 100
+		         forLaps: 2
+		         withRewards: (FuelBuffReward by: 0)
+		         andDeck: {
+				         NullCard new.
+				         NullCard new }.
+
+	aGame playTurn.
+
+	self assert: (aGame deckOf: 'Gon') size equals: 2
+]
+
+{ #category : 'tests' }
+GameTests >> test066TheDefaultGameStartsWithADeckOfThirtyCards [
+
+	| aGame |
+	aGame := SpaceShipGame
+		         withShipsNamed: #( 'Apollo' 'Orion' )
+		         playedWith: (OrderedCollection with: (Die with: 6))
+		         onABoardSized: 20
+		         whichToParsecsIs: 100
+		         forLaps: 1
+		         withWormholesAt: 10
+		         and: 15.
+
+	self assert: aGame cardsLeftInDeck equals: 26
 ]
