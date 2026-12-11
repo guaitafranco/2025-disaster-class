@@ -2258,3 +2258,50 @@ GameTests >> test069WhenTheDeckRunsOutTheCardCellGivesACardFromTheDiscardPile [
 	self assert: ((aGame deckOf: 'Gon') includes: aRepeatCard).
 	self assert: aGame cardsInDiscardPile equals: 0
 ]
+
+{ #category : 'tests' }
+GameTests >> test070TheDefaultGameLetsShipsPlayTheirCards [
+
+	| aGame anApollo anAccelerationCard aCancellationCard |
+	aGame := SpaceShipGame
+		         withShipsNamed: #( 'Apollo' 'Orion' )
+		         playedWith: (OrderedCollection with: (Die with: 6))
+		         onABoardSized: 20
+		         whichToParsecsIs: 100
+		         forLaps: 1
+		         withWormholesAt: 10
+		         and: 15.
+	anApollo := aGame findShip: 'Apollo'.
+	anAccelerationCard := Acceleration new.
+	aCancellationCard := Cancellation new.
+	anApollo giveCard: anAccelerationCard.
+	anApollo giveCard: aCancellationCard.
+
+	aGame playCard: anAccelerationCard from: 'Apollo' to: nil.
+	aGame
+		playCard: aCancellationCard
+		from: 'Apollo'
+		to: anAccelerationCard.
+
+	self assert: aGame cardsInDiscardPile equals: 2
+]
+
+{ #category : 'tests' }
+GameTests >> test071InTheDefaultGameShipsStartOnlyOnceInTheFirstCell [
+
+	| aGame |
+	aGame := SpaceShipGame
+		         withShipsNamed: #( 'Apollo' 'Orion' )
+		         playedWith:
+		         (OrderedCollection with: (CustomDie withRolls: #( 1 )))
+		         onABoardSized: 10
+		         whichToParsecsIs: 100
+		         forLaps: 1
+		         withWormholesAt: 2
+		         and: 3.
+
+	aGame playTurn.
+
+	"Apollo moves to the wormhole in cell 2 and appears in cell 3"
+	self assert: (aGame positions at: 'Apollo') equals: 3
+]

@@ -188,7 +188,10 @@ SpaceShipGame >> initializeWithShipNames: someShipNames dice: someDice boardSize
 		         cellGenerator: aCellGenerator
 		         deck: deck.
 	turnManager := TurnManager withShips: ships.
-	board placeAllShipsAtStart: ships
+	cardEnforcer := CardEnforcer
+		                withShips: ships
+		                withBoard: board
+		                withTurnManager: turnManager
 ]
 
 { #category : 'testing' }
