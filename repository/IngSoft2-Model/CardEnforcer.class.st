@@ -39,6 +39,12 @@ CardEnforcer >> applyLastCardEffectTo: aShip [
 
 ]
 
+{ #category : 'effects' }
+CardEnforcer >> applyNitroEffectTo: aShip [
+
+	aShip boostDiceResultBy: 3 forTurns: 3
+]
+
 { #category : 'initialization' }
 CardEnforcer >> applyOverloadEffectTo: affectedSpaceship [
 

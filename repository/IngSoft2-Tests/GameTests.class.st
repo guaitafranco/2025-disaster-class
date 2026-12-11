@@ -2305,3 +2305,72 @@ GameTests >> test071InTheDefaultGameShipsStartOnlyOnceInTheFirstCell [
 	"Apollo moves to the wormhole in cell 2 and appears in cell 3"
 	self assert: (aGame positions at: 'Apollo') equals: 3
 ]
+
+{ #category : 'tests' }
+GameTests >> test072NitroAddsThreeToTheRollOfTheChosenShipDuringThreeTurns [
+
+	| someDice aGenerator aGame aNitroCard |
+	someDice := OrderedCollection with:
+		            (CustomDie withRolls: #( 2 2 2 2 2 2 2 2 20 )).
+	aGenerator := FixedCellGenerator withAllRegularCellAmount: 30.
+
+	aGame := SpaceShipGame
+		         withShipsNamed: #( 'Apollo' )
+		         playedWith: someDice
+		         createdWith: aGenerator
+		         withWormholesAt: 28
+		         and: 29
+		         onABoardSized: 30
+		         whichToParsecsIs: 100
+		         forLaps: 2
+		         withRewards: (FuelBuffReward by: 0)
+		         andDeck: {
+				         Nitro new.
+				         NullCard new }.
+
+	aNitroCard := (aGame deckOf: 'Apollo') first.
+	aGame playCard: aNitroCard from: 'Apollo' to: 'Apollo'.
+
+	aGame playTurn.
+	aGame playTurn.
+	aGame playTurn.
+	self assert: (aGame positions at: 'Apollo') equals: 16.
+
+	aGame playTurn.
+	self assert: (aGame positions at: 'Apollo') equals: 18
+]
+
+{ #category : 'tests' }
+GameTests >> test073NitroIsInstantaneousSoItCanBePlayedWhenItIsNotYourTurn [
+
+	| someDice aGenerator aGame aNitroCard |
+	someDice := OrderedCollection with:
+		            (CustomDie withRolls: #( 2 2 2 2 2 2 2 2 20 )).
+	aGenerator := FixedCellGenerator withAllRegularCellAmount: 30.
+
+	aGame := SpaceShipGame
+		         withShipsNamed: #( 'Apollo' 'Orion' )
+		         playedWith: someDice
+		         createdWith: aGenerator
+		         withWormholesAt: 28
+		         and: 29
+		         onABoardSized: 30
+		         whichToParsecsIs: 100
+		         forLaps: 2
+		         withRewards: (FuelBuffReward by: 0)
+		         andDeck: {
+				         NullCard new.
+				         NullCard new.
+				         Nitro new.
+				         NullCard new }.
+
+	aNitroCard := (aGame deckOf: 'Orion') first.
+	aGame playCard: aNitroCard from: 'Orion' to: 'Apollo'.
+
+	aGame playTurn.
+	aGame playTurn.
+
+	self assert: (aGame positions at: 'Apollo') equals: 6.
+	self assert: (aGame positions at: 'Orion') equals: 3.
+	self assert: aGame cardsInDiscardPile equals: 1
+]

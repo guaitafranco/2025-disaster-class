@@ -73,12 +73,13 @@ SpaceShipGame >> createDefaultDeck [
 	^ Deck
 		  withCardCount: 30
 		  andDistribution: {
-				  { 0.2. [ Cancellation new ] }.
+				  { 0.15. [ Cancellation new ] }.
 				  { 0.15. [ Repeat new ] }.
 				  { 0.15. [ Acceleration new ] }.
-				  { 0.15. [ Ally new ] }.
+				  { 0.1. [ Ally new ] }.
 				  { 0.15. [ Overload new ] }.
-				  { 0.2. [ Redo new ] } }
+				  { 0.15. [ Redo new ] }.
+				  { 0.15. [ Nitro new ] } }
 ]
 
 { #category : 'as yet unclassified' }

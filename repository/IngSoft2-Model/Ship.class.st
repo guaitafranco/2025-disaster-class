@@ -9,7 +9,9 @@ Class {
 		'diceAdjustment',
 		'cards',
 		'requiredRoll',
-		'ally'
+		'ally',
+		'diceBoost',
+		'boostedTurns'
 	],
 	#category : 'IngSoft2-Model',
 	#package : 'IngSoft2-Model'
@@ -34,6 +36,13 @@ Ship >> applyPenaltyIn: aBoard [
 	self loseTurn.
 	self loseTurn.
 	aBoard moveShipToStart: self
+]
+
+{ #category : 'effects' }
+Ship >> boostDiceResultBy: anAmount forTurns: aNumberOfTurns [
+
+	diceBoost := anAmount.
+	boostedTurns := boostedTurns + aNumberOfTurns
 ]
 
 { #category : 'accessing' }
@@ -93,6 +102,8 @@ Ship >> initializeWith: aName and: aFuelAmount [
 	diceAdjustment := 0.
 	requiredRoll := 0.
 	ally := NullShip new.
+	diceBoost := 0.
+	boostedTurns := 0
 ]
 
 { #category : 'as yet unclassified' }
@@ -129,7 +140,7 @@ Ship >> playTurnIn: aBoard withDiceResult: aDiceResult [
 	lostTurns > 0 ifTrue: [ ^ self lostATurn ].
 	aDiceResult < requiredRoll ifTrue: [ ^ self ].
 	requiredRoll := 0.
-	anAdjustedDiceResult := aDiceResult + diceAdjustment.
+	anAdjustedDiceResult := aDiceResult + diceAdjustment + self useDiceBoost.
 	self move: anAdjustedDiceResult in: aBoard
 ]
 
@@ -171,4 +182,12 @@ Ship >> useCard: aCard [
 	cards remove: aCard ifAbsent: [
 		Error signal:
 			self name , ' does not have a ' , aCard class name , ' card' ]
+]
+
+{ #category : 'effects' }
+Ship >> useDiceBoost [
+
+	boostedTurns = 0 ifTrue: [ ^ 0 ].
+	boostedTurns := boostedTurns - 1.
+	^ diceBoost
 ]
